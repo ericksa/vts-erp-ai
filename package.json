@@ -1,0 +1,10 @@
+{
+    "name": "erpnext",
+    "version": "14.0.0",
+    "description": "ERPNext - Open Source Enterprise Resource Planning",
+    "author": "Your Company",
+    "license": "GNU General Public License v3",
+    "dependencies": {
+        "frappe": "14.0.0"
+    }
+}
