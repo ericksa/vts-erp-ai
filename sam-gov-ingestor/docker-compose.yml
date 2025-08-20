@@ -1,0 +1,12 @@
+version: "3.9"
+services:
+  app:
+    image: alpine
+    command: ["sleep","3600"]
+    sam-gov-ingestor:
+
+    env_file:
+      - /Users/adamerickson/.config/vts/secrets.env
+    networks:
+      - vts_erp_ai_net
+      - erpnext_net

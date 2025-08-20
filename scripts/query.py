@@ -1,11 +1,9 @@
-import sys
-import requests
-import redis
+import sys, requests, redis, json, time
 from array import array
 
 OLLAMA = "http://localhost:11434"
 EMBED_MODEL = "nomic-embed-text"
-GEN_MODEL = "llama3.1:8b"
+GEN_MODEL = "qwen:32b"
 INDEX_NAME = "doc_idx"
 
 r = redis.Redis(host="localhost", port=6379, decode_responses=False)

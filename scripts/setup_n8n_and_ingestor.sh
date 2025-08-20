@@ -56,7 +56,9 @@ services:
       POSTGRES_DB: ${N8N_DB_NAME}
     volumes:
       - ./n8n/db:/var/lib/postgresql/data
-    networks: [vts-net]
+    networks:
+          - vts_erp_ai_net
+          - erpnext_net
     restart: unless-stopped
 
   n8n:
@@ -83,27 +85,34 @@ services:
       - "${N8N_PORT}:5678"
     volumes:
       - ./n8n/data:/home/node/.n8n
-    networks: [vts-net]
+    networks:
+      - vts_erp_ai_net
+      - erpnext_net
     restart: unless-stopped
 
   sam-gov-ingestor:
     image: python:3.11-slim
     container_name: vts-sam-ingestor
     working_dir: /app
-    command: bash -lc "pip install -r requirements.txt && python main.py"
-    environment:
-      SAM_SEARCH_URL: ${SAM_SEARCH_URL}
-      SAM_API_KEY: ${SAM_API_KEY}
-      SAM_NAICS: ${SAM_NAICS}
-      SAM_POLL_SECONDS: ${SAM_POLL_SECONDS}
-      ERP_BASE_URL: ${ERP_BASE_URL}
-      ERP_API_KEY: ${ERP_API_KEY}
-      ERP_API_SECRET: ${ERP_API_SECRET}
-      TZ: ${GENERIC_TIMEZONE}
+    command: ["python","-u","main.py"]
+#    environment:
+#      SAM_SEARCH_URL: ${SAM_SEARCH_URL}
+#      SAM_API_KEY: ${SAM_API_KEY}
+#      SAM_NAICS: ${SAM_NAICS}
+#      SAM_POLL_SECONDS: ${SAM_POLL_SECONDS}
+#      ERP_BASE_URL: ${ERP_BASE_URL}
+#      ERP_API_KEY: ${ERP_API_KEY}
+#      ERP_API_SECRET: ${ERP_API_SECRET}
+#      TZ: ${GENERIC_TIMEZONE}
     volumes:
       - ./sam-gov-ingestor:/app
-    depends_on: [n8n]
-    networks: [vts-net]
+    env_file:
+      - /Users/adamerickson/.config/vts/secrets.env
+    depends_on:
+      - vts-n8n
+    networks:
+      - vts_erp_ai_net
+      - erpnext_net
     restart: unless-stopped
 
 networks:
